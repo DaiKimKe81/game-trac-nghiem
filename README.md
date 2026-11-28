@@ -37,7 +37,7 @@ Tạo file `.env` từ `.env.example`, đặt mật khẩu quản trị riêng:
 ```env
 PORT=3000
 PUBLIC_URL=http://localhost:3000
-ADMIN_PASSWORD=dat-mat-khau-that-dai-va-rieng
+ADMIN_PASSWORD=lqd123456
 ```
 
 Chạy kiểm tra mã nguồn:
@@ -80,7 +80,7 @@ Nếu muốn điện thoại trong cùng mạng Wi-Fi quét QR: lấy IPv4 của
 5. Thêm Environment Variables:
    - `NODE_VERSION` = `20`
    - `DATABASE_URL` = Internal Database URL từ PostgreSQL.
-   - `ADMIN_PASSWORD` = mật khẩu quản trị mạnh, không dùng lại mật khẩu cá nhân.
+   - `ADMIN_PASSWORD` = lqd123456 (mật khẩu mặc định theo yêu cầu; nên đổi sau khi kiểm tra).
    - `PUBLIC_URL` = URL HTTPS của Web Service, ví dụ `https://ten-ung-dung.onrender.com`.
    - `PGSSL` = `false` với Internal Database URL của Render. Nếu nhà cung cấp DB yêu cầu SSL thì đặt `true`.
    - `AI_API_KEY` = khóa API AI (có thể bỏ trống nếu chưa bật AI).
@@ -115,3 +115,14 @@ Nếu muốn điện thoại trong cùng mạng Wi-Fi quét QR: lấy IPv4 của
 - `POST /api/ai/generate`, `POST /api/scenarios/:id/approve`
 
 Các API quản trị yêu cầu header `x-admin-key` chứa mật khẩu quản trị.
+
+
+## Học sinh tham gia cuộc thi
+
+1. Giáo viên đăng nhập tại trang chủ bằng mật khẩu mặc định `lqd123456`.
+2. Chọn khối, loại game, chế độ thi đấu, số câu và tạo phòng.
+3. Mã QR và liên kết tham gia xuất hiện trong khu vực phòng chờ của giáo viên.
+4. Học sinh dùng camera điện thoại quét QR (hoặc mở liên kết tham gia), nhập tên, chọn đội nếu có và bấm **Vào phòng**.
+5. Giáo viên đợi danh sách học sinh hiện lên rồi bấm **Bắt đầu**. Học sinh sẽ tự chuyển từ phòng chờ sang màn hình làm bài.
+
+Trang học sinh là `/join.html?token=...`; không mở riêng trang này nếu chưa có token của phòng. Trang bảng xếp hạng là `/leaderboard.html?room=...`.
