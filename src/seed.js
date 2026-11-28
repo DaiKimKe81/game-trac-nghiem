@@ -1,0 +1,35 @@
+const { randomUUID } = require('crypto');
+const questions = [
+ [10,'Máy tính và xã hội tri thức','Nhận biết','Thiết bị nào sau đây là thiết bị nhập dữ liệu?',['Màn hình','Bàn phím','Loa','Máy chiếu'],1,'Bàn phím dùng để nhập kí tự và lệnh vào máy tính.'],
+ [10,'Mạng máy tính và Internet','Nhận biết','Thiết bị nào thường dùng để kết nối các mạng máy tính khác nhau?',['Bộ định tuyến (router)','Bàn phím','Máy in','Webcam'],0,'Router chuyển tiếp dữ liệu giữa các mạng.'],
+ [10,'An toàn và đạo đức số','Thông hiểu','Khi nhận được liên kết lạ yêu cầu đăng nhập tài khoản, em nên làm gì?',['Nhấn vào ngay','Chuyển cho mọi người','Kiểm tra nguồn gửi và không nhập mật khẩu nếu chưa xác minh','Tắt phần mềm diệt virus'],2,'Cần xác minh nguồn liên kết, tránh trang giả mạo đánh cắp thông tin.'],
+ [10,'Thuật toán và lập trình','Thông hiểu','Trong Python, kiểu dữ liệu của biểu thức 7 // 2 là gì?',['float','str','int','bool'],2,'Phép chia lấy phần nguyên // trả về số nguyên khi hai toán hạng là int.'],
+ [10,'Thuật toán và lập trình','Vận dụng','Giá trị của biến s sau đoạn lệnh s=0; for i in range(1,4): s+=i là bao nhiêu?',['3','5','6','10'],2,'Vòng lặp cộng 1 + 2 + 3 = 6.'],
+ [11,'Lập trình cơ bản','Nhận biết','Trong Python, hàm len(s) trả về điều gì?',['Số phần tử hoặc độ dài','Phần tử cuối','Kiểu dữ liệu','Giá trị lớn nhất'],0,'len() trả về số phần tử của đối tượng có độ dài.'],
+ [11,'Kiểu dữ liệu danh sách','Thông hiểu','Với a=[3,5,7], biểu thức a[1] có giá trị nào?',['3','5','7','1'],1,'Chỉ số danh sách trong Python bắt đầu từ 0.'],
+ [11,'Xâu kí tự','Thông hiểu','Phương thức s.lower() có tác dụng gì?',['Xóa khoảng trắng','Đổi xâu thành chữ thường','Đảo ngược xâu','Đếm kí tự'],1,'lower() tạo xâu mới với các chữ cái chuyển thành chữ thường.'],
+ [11,'Thuật toán','Vận dụng','Độ phức tạp thời gian của một vòng lặp chạy n lần với mỗi lượt O(1) là gì?',['O(1)','O(log n)','O(n)','O(n²)'],2,'Thực hiện n thao tác hằng số nên thời gian tăng tuyến tính theo n.'],
+ [11,'Mạng máy tính','Nhận biết','Giao thức nào thường được sử dụng để truy cập trang web an toàn?',['HTTP','HTTPS','FTP','SMTP'],1,'HTTPS sử dụng TLS để mã hóa kết nối web.'],
+ [12,'Khoa học dữ liệu','Nhận biết','Bước nào thường được thực hiện trước khi phân tích dữ liệu?',['Làm sạch dữ liệu','Vẽ biểu đồ kết luận','Công bố kết quả','Xóa toàn bộ dữ liệu'],0,'Dữ liệu cần được kiểm tra và làm sạch trước phân tích.'],
+ [12,'Trí tuệ nhân tạo','Thông hiểu','Một hệ thống học máy thường cải thiện khả năng dự đoán bằng cách nào?',['Tăng độ sáng màn hình','Học từ dữ liệu và điều chỉnh mô hình','Đổi tên tệp','Tắt kết nối mạng'],1,'Mô hình học máy điều chỉnh tham số dựa trên dữ liệu huấn luyện.'],
+ [12,'Mạng và an toàn thông tin','Vận dụng','Biện pháp nào giúp giảm nguy cơ bị chiếm đoạt tài khoản?',['Dùng chung mật khẩu','Bật xác thực đa yếu tố','Gửi mã OTP cho người khác','Dùng mật khẩu ngắn'],1,'MFA bổ sung lớp xác minh ngoài mật khẩu.'],
+ [12,'Cơ sở dữ liệu','Thông hiểu','Khóa chính trong bảng dữ liệu có vai trò gì?',['Cho phép trùng mọi giá trị','Định danh duy nhất mỗi bản ghi','Chỉ dùng để trang trí','Lưu ảnh'],1,'Khóa chính xác định duy nhất một bản ghi trong bảng.'],
+ [12,'Lập trình và ứng dụng','Vận dụng','Trong Python, cấu trúc nào phù hợp để xử lí từng cặp khóa–giá trị?',['list','tuple','dict','set'],2,'dict lưu dữ liệu theo cặp khóa–giá trị.'],
+ [10,'Thông tin và dữ liệu','Nhận biết','Đơn vị nào thường dùng để đo dung lượng tệp?',['Mét','Byte','Lít','Giây'],1,'Byte là đơn vị đo dung lượng thông tin.'],
+ [10,'Mạng máy tính và Internet','Thông hiểu','Địa chỉ IP có chức năng chính nào?',['Định danh thiết bị trong mạng','Tăng độ phân giải','Nén hình ảnh','Diệt virus'],0,'Địa chỉ IP giúp định danh và định tuyến thiết bị trong mạng IP.'],
+ [10,'Thuật toán và lập trình','Nhận biết','Trong Python, kí hiệu nào dùng để so sánh bằng?',['=','==','!=','//'],1,'Toán tử == dùng để so sánh hai giá trị bằng nhau.'],
+ [10,'An toàn và đạo đức số','Vận dụng','Khi sử dụng máy tính công cộng, thao tác nào cần làm trước khi rời đi?',['Lưu mật khẩu trên trình duyệt','Đăng xuất tài khoản','Tắt màn hình','Chia sẻ lịch sử duyệt web'],1,'Đăng xuất giúp hạn chế người khác truy cập tài khoản.'],
+ [10,'Thông tin và dữ liệu','Thông hiểu','Thông tin đáng tin cậy thường cần có đặc điểm nào?',['Không có nguồn','Có nguồn rõ ràng và được kiểm chứng','Chỉ có nhiều lượt chia sẻ','Có tiêu đề gây sốc'],1,'Cần đánh giá nguồn, bằng chứng và thời điểm cập nhật.'],
+ [11,'Lập trình cơ bản','Nhận biết','Từ khóa nào khai báo một hàm trong Python?',['func','define','def','function'],2,'Từ khóa def dùng để định nghĩa hàm trong Python.'],
+ [11,'Kiểu dữ liệu danh sách','Vận dụng','Sau lệnh a=[2,4]; a.append(6), danh sách a là gì?',['[2,4]','[2,4,6]','[6,2,4]','[2,6]'],1,'append thêm phần tử vào cuối danh sách.'],
+ [11,'Xâu kí tự','Nhận biết','Trong Python, chỉ số kí tự đầu tiên của xâu là bao nhiêu?',['-1','0','1','2'],1,'Chỉ số của xâu trong Python bắt đầu từ 0.'],
+ [11,'Thuật toán','Thông hiểu','Cấu trúc nào thường dùng khi cần lặp khi điều kiện còn đúng?',['if','while','def','import'],1,'while lặp khi biểu thức điều kiện có giá trị True.'],
+ [11,'Mạng máy tính','Vận dụng','Vì sao nên cập nhật phần mềm thường xuyên?',['Để vá lỗi và tăng an toàn','Để xóa dữ liệu','Để giảm bảo mật','Để chia sẻ mật khẩu'],0,'Bản cập nhật thường sửa lỗi và khắc phục lỗ hổng bảo mật.'],
+ [12,'Khoa học dữ liệu','Thông hiểu','Biểu đồ cột phù hợp nhất để làm gì?',['So sánh giá trị giữa các nhóm','Mã hóa mật khẩu','Tạo khóa chính','Nén tệp'],0,'Biểu đồ cột hỗ trợ so sánh các nhóm hoặc danh mục.'],
+ [12,'Trí tuệ nhân tạo','Nhận biết','Dữ liệu huấn luyện trong học máy được dùng để làm gì?',['Giúp mô hình học quy luật','Thay thế nguồn điện','Tăng kích thước màn hình','Xóa hệ điều hành'],0,'Mô hình sử dụng dữ liệu huấn luyện để học các mẫu và quy luật.'],
+ [12,'Mạng và an toàn thông tin','Thông hiểu','Phishing là hình thức tấn công nào?',['Lừa người dùng cung cấp thông tin nhạy cảm','Tăng tốc mạng','Sao lưu dữ liệu','Nén ảnh'],0,'Phishing giả mạo tổ chức hoặc cá nhân để đánh cắp dữ liệu.'],
+ [12,'Cơ sở dữ liệu','Nhận biết','SQL thường được sử dụng để làm gì?',['Truy vấn và thao tác dữ liệu trong CSDL quan hệ','Thiết kế vi mạch','Chỉnh sửa âm thanh','Tạo hoạt ảnh'],0,'SQL là ngôn ngữ phổ biến để định nghĩa và thao tác dữ liệu quan hệ.'],
+ [12,'Lập trình và ứng dụng','Vận dụng','Trong Python, biểu thức bool(0) cho kết quả nào?',['True','False','0','None'],1,'Số 0 được chuyển thành giá trị logic False.']
+].map((q,i)=>({id:randomUUID(),grade:q[0],chapter:q[1],level:q[2],text:q[3],options:q[4],correctIndex:q[5],explanation:q[6],createdAt:new Date().toISOString()}));
+function seedIfEmpty(state) { if (!state.questions.length) state.questions.push(...questions); }
+module.exports={seedIfEmpty};
